@@ -1,0 +1,23 @@
+doctype html
+html
+  head
+    title= title
+    link(rel='stylesheet', href='/css/style.css')
+  body
+    .container
+      h1 Custom Object Records
+      a.button(href='/update-cobj') Add to this table
+      table
+        thead
+          tr
+            each prop in properties
+              th= prop.charAt(0).toUpperCase() + prop.slice(1)
+        tbody
+          if records && records.length > 0
+            each record in records
+              tr
+                each prop in properties
+                  td= record.properties[prop] || '-'
+          else
+            tr
+              td(colspan=properties.length) No records found.

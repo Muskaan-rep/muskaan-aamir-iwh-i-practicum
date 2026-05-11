@@ -1,0 +1,15 @@
+doctype html
+html
+  head
+    title= title
+    link(rel='stylesheet', href='/css/style.css')
+  body
+    .container
+      h1 Add a New Custom Object Record
+      form(action='/update-cobj', method='POST')
+        each prop in properties
+          .form-group
+            label(for=prop)= prop.charAt(0).toUpperCase() + prop.slice(1)
+            input(type='text', name=prop, id=prop, required)
+        button(type='submit') Submit
+      a.back-link(href='/') Return to the homepage
